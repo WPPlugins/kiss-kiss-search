@@ -1,0 +1,84 @@
+/*
+ * Kiss Kiss Search's settings screen: what the Kiss Kiss design system (tokens.css, admin.css, the free plugin's own
+ * files, copied unchanged) has no component for: a list of choices (the engine, the content, the taxonomies), a
+ * status line and the own-key fields that show only while that engine is chosen. Tokens only, no colour of its own.
+ */
+.kk .kks-choices {
+	display: grid;
+	gap: var(--kk-space-2);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+.kk .kks-choice {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--kk-space-2);
+	font-family: var(--kk-text-body-font);
+	font-size: var(--kk-text-body-size);
+	line-height: var(--kk-text-body-line);
+	color: var(--kk-ink);
+	cursor: pointer;
+}
+.kk .kks-choice input[type="radio"],
+.kk .kks-choice input[type="checkbox"] {
+	/* WordPress draws its own blue controls; the native ones take the brand colour from accent-color. */
+	flex: none;
+	width: var(--kk-space-4);
+	height: var(--kk-space-4);
+	min-width: 0;
+	margin: calc(var(--kk-space-1) - 1px) 0 0;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+	background: none;
+	-webkit-appearance: auto;
+	appearance: auto;
+	accent-color: var(--kk-kiss);
+}
+.kk .kks-choice input[type="radio"]::before,
+.kk .kks-choice input[type="checkbox"]::before {
+	content: none;
+}
+.kk .kks-choice input:focus-visible {
+	outline: calc(var(--kk-space-1) / 2) solid var(--kk-focus);
+	outline-offset: calc(var(--kk-space-1) / 2);
+}
+.kk .kks-choice code {
+	padding: 0 var(--kk-space-1);
+	border-radius: var(--kk-radius-badges);
+	background: var(--kk-surface-sunken);
+	font-family: var(--kk-text-code-font);
+	font-size: var(--kk-text-small-size);
+	color: var(--kk-ink-muted);
+}
+.kk .kks-fields {
+	display: grid;
+	gap: var(--kk-space-4);
+}
+.kk .kks-fields .kk-field {
+	max-width: 28rem;
+}
+/* The own key's fields only while that engine is chosen; a browser without :has() shows them always. */
+.kk .kk-card:has(input[name$="[engine]"][value="own"]:not(:checked)) .kks-own {
+	display: none;
+}
+.kk .kks-status {
+	margin: 0;
+	font-family: var(--kk-text-small-font);
+	font-size: var(--kk-text-small-size);
+	line-height: var(--kk-text-small-line);
+	color: var(--kk-ink-muted);
+}
+.kk .kks-index-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--kk-space-3);
+}
+.kk input.kk-input.kks-color {
+	width: calc(var(--kk-space-12) + var(--kk-space-4));
+	padding: var(--kk-space-1);
+	cursor: pointer;
+}

@@ -1,0 +1,49 @@
+{
+	"name": "vscm/kiss-kiss-search",
+	"description": "Kiss Kiss Search: a search box with an optional chat over the site's own products or posts.",
+	"keywords": [ "search", "woocommerce", "chat", "plugin" ],
+	"homepage": "https://vasenin.com",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=8.1",
+		"psr/container": "^2.0"
+	},
+	"require-dev": {
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"wp-coding-standards/wpcs": "*",
+		"phpcompatibility/phpcompatibility-wp": "*",
+		"szepeviktor/phpstan-wordpress": "^1.3",
+		"php-stubs/woocommerce-stubs": "^9.0",
+		"slevomat/coding-standard": "^8.19",
+		"phpunit/phpunit": "^9.6",
+		"yoast/phpunit-polyfills": "^2.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"Vscm\\KissKissSearch\\": "src/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"Vscm\\KissKissSearchTest\\": "tests/php/tests/"
+		}
+	},
+	"prefer-stable": true,
+	"config": {
+		"platform": {
+			"php": "8.1"
+		},
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"phpstan/extension-installer": false
+		}
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"format": "phpcbf",
+		"phpstan": "phpstan analyse -c phpstan.neon --memory-limit=1G",
+		"test": "phpunit",
+		"makepot": "wp i18n make-pot . languages/kiss-kiss-search.pot --slug=kiss-kiss-search --domain=kiss-kiss-search"
+	}
+}

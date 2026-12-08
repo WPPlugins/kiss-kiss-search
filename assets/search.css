@@ -1,0 +1,195 @@
+/* Kiss Kiss Search: the full-screen chat the bar's sparkle button opens. The bar itself is bar.css. Every value is a Kiss
+   Kiss token (dev/design/RULES.md): the chat carries `kk`, and `kk-dark` or `kk-auto` for the scheme chosen on the Search
+   screen. The accent is the merchant's (--kks-brand) or the palette's own kiss, as in the bar. */
+html.kks-open, html.kks-open body { overflow: hidden; }
+.kks-chat {
+	--kks-accent: var(--kks-brand, var(--kk-kiss));
+	--kks-on-accent: var(--kks-on-brand, var(--kk-on-kiss));
+	--kks-accent-hover: var(--kks-brand-hover, var(--kk-kiss-hover));
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	background: var(--kk-surface);
+	color: var(--kk-ink);
+	font-family: var(--kk-text-body-font);
+	font-weight: var(--kk-text-body-weight);
+	font-size: var(--kk-text-body-size);
+	line-height: var(--kk-text-body-line);
+}
+.kks-chat[hidden] { display: none; }
+.kks-chat__panel {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	max-width: 60rem;
+	margin: 0 auto;
+	box-sizing: border-box;
+}
+.kks-chat__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--kk-space-3) var(--kk-space-4);
+	border-bottom: 1px solid var(--kk-line);
+}
+.kks-chat .kks-chat__title {
+	margin: 0;
+	font-family: var(--kk-text-title-font);
+	font-weight: var(--kk-text-title-weight);
+	font-size: var(--kk-text-title-size);
+	line-height: var(--kk-text-title-line);
+	letter-spacing: var(--kk-text-title-tracking);
+	color: var(--kk-ink) !important;
+}
+.kks-chat .kks-chat__input::placeholder { color: var(--kk-ink-muted); opacity: 1; }
+.kks-chat__close {
+	border: 0;
+	border-radius: var(--kk-radius-controls);
+	background: transparent;
+	color: var(--kk-ink);
+	font-family: var(--kk-text-body-font);
+	font-size: var(--kk-text-display-size);
+	line-height: 1;
+	width: calc(var(--kk-space-8) + var(--kk-space-3));
+	height: calc(var(--kk-space-8) + var(--kk-space-3));
+	cursor: pointer;
+}
+.kks-chat__close:focus-visible { outline: calc(var(--kk-space-1) / 2) solid var(--kks-accent); outline-offset: calc(var(--kk-space-1) / 2); }
+.kks-chat__log {
+	flex: 1 1 auto;
+	overflow-y: auto;
+	padding: var(--kk-space-4);
+	display: flex;
+	flex-direction: column;
+	gap: var(--kk-space-3);
+}
+.kks-msg { margin: 0; max-width: 100%; }
+.kks-msg--user {
+	align-self: flex-end;
+	background: var(--kks-accent);
+	color: var(--kks-on-accent);
+	padding: var(--kk-space-2) var(--kk-space-4);
+	border-radius: var(--kk-radius-cards) var(--kk-radius-cards) var(--kk-space-1) var(--kk-radius-cards);
+	max-width: 80%;
+}
+.kks-msg--bot > .kks-msg__text, p.kks-msg--bot {
+	align-self: flex-start;
+	background: var(--kk-surface-sunken);
+	color: var(--kk-ink);
+	padding: var(--kk-space-2) var(--kk-space-4);
+	border-radius: var(--kk-radius-cards) var(--kk-radius-cards) var(--kk-radius-cards) var(--kk-space-1);
+	margin: 0;
+	display: inline-block;
+}
+.kks-msg--wait { color: var(--kk-ink-muted); }
+.kks-chat__notice {
+	margin: 0;
+	color: var(--kk-ink-muted);
+	font-size: var(--kk-text-small-size);
+	line-height: var(--kk-text-small-line);
+}
+.kks-msg--error { background: var(--kk-danger-soft) !important; color: var(--kk-danger); }
+.kks-results { margin-top: var(--kk-space-3); }
+.kks-results--grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+	gap: var(--kk-space-3);
+}
+.kks-results--list { display: flex; flex-direction: column; gap: var(--kk-space-2); }
+.kks-card {
+	display: flex;
+	text-decoration: none !important;
+	color: var(--kk-ink) !important;
+	border: 1px solid var(--kk-line);
+	border-radius: var(--kk-radius-cards);
+	box-shadow: var(--kk-shadow-card);
+	overflow: hidden;
+	background: var(--kk-surface-raised);
+}
+.kks-card:hover, .kks-card:focus-visible { border-color: var(--kks-accent); }
+.kks-card:focus-visible { outline: calc(var(--kk-space-1) / 2) solid var(--kks-accent); outline-offset: calc(var(--kk-space-1) / 2); }
+.kks-card--product { flex-direction: column; }
+.kks-card__img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: var(--kk-surface-sunken); }
+.kks-card__body { display: flex; flex-direction: column; gap: var(--kk-space-1); padding: var(--kk-space-2) var(--kk-space-3); flex: 1 1 auto; min-width: 0; }
+.kks-card__title {
+	font-family: var(--kk-text-heading-font);
+	font-weight: var(--kk-text-heading-weight);
+	font-size: var(--kk-text-body-size);
+	line-height: var(--kk-text-body-line);
+}
+.kks-card__price { color: var(--kk-ink); }
+.kks-card__price ins { text-decoration: none; font-weight: var(--kk-text-body-strong-weight); }
+.kks-card__regular { color: var(--kk-ink-muted); }
+.kks-card__meta, .kks-card__excerpt {
+	color: var(--kk-ink-muted);
+	font-size: var(--kk-text-small-size);
+	line-height: var(--kk-text-small-line);
+}
+.kks-card__thumb { width: 6rem; height: 6rem; object-fit: cover; flex: 0 0 auto; }
+.kks-chat__form {
+	display: flex;
+	align-items: flex-end;
+	gap: var(--kk-space-2);
+	padding: var(--kk-space-3) var(--kk-space-4) var(--kk-space-4);
+	border-top: 1px solid var(--kk-line);
+}
+.kks-chat__input {
+	flex: 1 1 auto;
+	resize: none;
+	border: 1px solid var(--kk-line-strong);
+	border-radius: var(--kk-radius-controls);
+	padding: var(--kk-space-2) var(--kk-space-4);
+	font-family: var(--kk-text-body-font);
+	font-size: var(--kk-text-body-size);
+	line-height: var(--kk-text-body-line);
+	min-height: calc(var(--kk-space-8) + var(--kk-space-3));
+	max-height: 9rem;
+	box-sizing: border-box;
+	background: var(--kk-surface-raised);
+	color: var(--kk-ink);
+}
+.kks-chat__input:focus { outline: none; border-color: var(--kks-accent); box-shadow: 0 0 0 1px var(--kks-accent); }
+.kks-chat__send {
+	width: calc(var(--kk-space-8) + var(--kk-space-3));
+	height: calc(var(--kk-space-8) + var(--kk-space-3));
+	border: 0;
+	border-radius: 50%;
+	background: var(--kks-accent);
+	color: var(--kks-on-accent);
+	cursor: pointer;
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.kks-chat__send:hover, .kks-chat__send:focus-visible { background: var(--kks-accent-hover); }
+.kks-chat__send:focus-visible { outline: calc(var(--kk-space-1) / 2) solid var(--kks-accent); outline-offset: calc(var(--kk-space-1) / 2); }
+.kks-chat__send[disabled] { opacity: .5; cursor: progress; }
+.kks-chat .screen-reader-text {
+	position: absolute !important;
+	width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap;
+}
+@media (max-width: 480px) {
+	.kks-results--grid { grid-template-columns: repeat(2, 1fr); }
+	.kks-card__thumb { width: 4.5rem; height: 4.5rem; }
+}
+/* Themes style every button and form field; the chat keeps its own look. */
+.kks-chat .kks-chat__send {
+	background: var(--kks-accent) !important;
+	color: var(--kks-on-accent) !important;
+	padding: 0 !important;
+	min-width: 0 !important;
+	box-shadow: none !important;
+}
+.kks-chat .kks-chat__send:hover, .kks-chat .kks-chat__send:focus-visible { background: var(--kks-accent-hover) !important; }
+.kks-chat .kks-chat__send svg {
+	display: block !important;
+	width: calc(var(--kk-space-4) + var(--kk-space-1)) !important;
+	height: calc(var(--kk-space-4) + var(--kk-space-1)) !important;
+	max-width: none !important;
+	fill: currentColor;
+}
+.kks-chat .kks-chat__send[disabled] { opacity: .5 !important; }
+.kks-chat .kks-chat__input { background: var(--kk-surface-raised) !important; color: var(--kk-ink) !important; box-shadow: none !important; }
+.kks-chat .kks-chat__input:focus { box-shadow: 0 0 0 1px var(--kks-accent) !important; }
+.kks-chat .kks-chat__close { background: transparent !important; color: var(--kk-ink) !important; padding: 0 !important; }

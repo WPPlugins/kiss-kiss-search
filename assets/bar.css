@@ -1,0 +1,124 @@
+/* Kiss Kiss Search: the bar. Printed inline in the page head (or before the first bar), so it is styled at the first paint;
+   the resets keep a theme's rules for every input and button from reshaping it. Every value is a Kiss Kiss token
+   (dev/design/RULES.md): the form carries `kk`, and `kk-dark` or `kk-auto` for the scheme chosen on the Search screen,
+   so tokens.css gives it the light palette, the dark one, or the visitor's device's. The accent is the merchant's
+   (--kks-brand, printed before this file when one is picked) or the palette's own kiss. */
+.kks-bar,
+.kks-chat {
+	--kks-accent: var(--kks-brand, var(--kk-kiss));
+	--kks-on-accent: var(--kks-on-brand, var(--kk-on-kiss));
+	--kks-accent-hover: var(--kks-brand-hover, var(--kk-kiss-hover));
+}
+.kks-bar {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: var(--kk-space-1);
+	width: 100%;
+	max-width: 40rem;
+	min-height: var(--kk-space-12);
+	margin: 0;
+	border: 1px solid var(--kk-line-strong);
+	border-radius: var(--kk-radius-controls);
+	background: var(--kk-surface-raised);
+	padding: var(--kk-space-1) var(--kk-space-1) var(--kk-space-1) var(--kk-space-4);
+	box-sizing: border-box;
+	font-family: var(--kk-text-body-font);
+	font-size: var(--kk-text-body-size);
+	line-height: var(--kk-text-body-line);
+	color: var(--kk-ink);
+}
+.kks-bar:focus-within { border-color: var(--kks-accent); box-shadow: 0 0 0 1px var(--kks-accent); }
+.kks-bar .screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+	white-space: nowrap;
+}
+.kks-bar .kks-input {
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	border: 0 !important;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none !important;
+	outline: none;
+	padding: var(--kk-space-2) var(--kk-space-1);
+	font-family: var(--kk-text-body-font);
+	font-weight: var(--kk-text-body-weight);
+	font-size: var(--kk-text-body-size);
+	line-height: var(--kk-text-body-line);
+	letter-spacing: var(--kk-text-body-tracking);
+	color: var(--kk-ink);
+	-webkit-appearance: none;
+	appearance: none;
+}
+.kks-bar .kks-input::placeholder { color: var(--kk-ink-muted); opacity: 1; }
+.kks-bar .kks-submit {
+	flex: 0 0 auto;
+	width: auto;
+	min-width: 0;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	border: 0;
+	border-radius: var(--kk-radius-controls);
+	background: transparent;
+	box-shadow: none;
+	color: var(--kk-ink-muted);
+	font-family: var(--kk-text-body-font);
+	font-weight: var(--kk-text-body-weight);
+	font-size: var(--kk-text-body-size);
+	line-height: var(--kk-text-body-line);
+	letter-spacing: normal;
+	text-transform: none;
+	padding: var(--kk-space-2) var(--kk-space-3);
+	cursor: pointer;
+}
+.kks-bar .kks-submit:focus-visible { outline: calc(var(--kk-space-1) / 2) solid var(--kks-accent); outline-offset: calc(var(--kk-space-1) / 2); }
+.kks-bar .kks-spark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: calc(var(--kk-space-8) + var(--kk-space-2));
+	min-width: 0;
+	height: calc(var(--kk-space-8) + var(--kk-space-2));
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--kks-accent);
+	box-shadow: none;
+	color: var(--kks-on-accent);
+	line-height: 1;
+	cursor: pointer;
+}
+/* Themes style every button with !important rules of their own; the sparkle keeps its look. */
+.kks-bar .kks-spark {
+	background: var(--kks-accent) !important;
+	color: var(--kks-on-accent) !important;
+	padding: 0 !important;
+	min-width: 0 !important;
+	box-shadow: none !important;
+}
+.kks-bar .kks-spark:hover, .kks-bar .kks-spark:focus-visible { background: var(--kks-accent-hover) !important; }
+.kks-bar .kks-spark:focus-visible { outline: calc(var(--kk-space-1) / 2) solid var(--kks-accent); outline-offset: calc(var(--kk-space-1) / 2); }
+.kks-bar .kks-spark svg {
+	display: block !important;
+	flex: 0 0 auto;
+	width: calc(var(--kk-space-4) + var(--kk-space-1)) !important;
+	height: calc(var(--kk-space-4) + var(--kk-space-1)) !important;
+	max-width: none !important;
+	fill: currentColor;
+}
